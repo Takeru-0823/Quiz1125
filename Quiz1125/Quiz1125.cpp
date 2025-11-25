@@ -11,14 +11,6 @@
 #define ENTER 13
 #define STR_MAX 100
 
-enum Value
-{
-    Perfect,
-    Great,
-    Nice,
-    Bad,
-    Error,
-};
 
 const char* Q[QUIZ_MAX] =
 {
@@ -50,15 +42,16 @@ const char* A[QUIZ_MAX] =
 
 const char* MESSAGE[] =
 {
-    "パーフェクト！",
-    "良いですね！",
-    "もう少し頑張りましょう",
     "ダメダメ",
+    "もう少し頑張りましょう",
+    "もう少し頑張りましょう",
+    "良いですね！",
+    "良いですね！",
+    "パーフェクト！",
 };
 
 void Compare(char* answer, int index, int& score);
-Value answerValue(int score);
-void showMessage(int score, Value value);
+void showMessage(int score);
 void cursor(int y);
 void clearScreen();
 bool Restart();
@@ -72,7 +65,6 @@ int main()
 
     char ans;
 
-    Value value;
     int count = 1;
     int score = 0;
     int clearCheck = 0;
@@ -146,8 +138,7 @@ int main()
 
         if (count > QUIZ_COUNT)
         {
-            value = answerValue(score);
-            showMessage(score, value);
+            showMessage(score);
             restart = Restart();
 
             if (restart)
@@ -182,35 +173,10 @@ void Compare(char* answer, int index, int& score)
     Sleep(1000);
 }
 
-Value answerValue(int score)
+
+void showMessage(int score)
 {
-
-    switch (score)
-    {
-    case 5:
-        return Perfect;
-    case 4:
-    case 3:
-        return Great;
-    case 2:
-    case 1:
-        return Nice;
-    case 0:
-        return Bad;
-    }
-
-    return Error;
-}
-
-void showMessage(int score, Value value)
-{
-    if (value == Error)
-    {
-        printf("エラー\n");
-        return;
-    }
-
-    printf("あなたは%d問正解しました\n%s\n", score, MESSAGE[value]);
+    printf("あなたは%d問正解しました\n%s\n", score, MESSAGE[score]);
 }
 
 void cursor(int y)
